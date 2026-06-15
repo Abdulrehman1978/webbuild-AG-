@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0A1628;
+  --color-gold: #C9A84C;
+  --color-gold-hover: #B2933C;
+  --color-slate: #1E2D45;
+  --color-steel: #2B4A6F;
+  --color-silver: #B0B8C4;
+  --color-fog: #E8EDF4;
+  --color-parchment: #F4F6FA;
+  --color-softblack: #0A0A0A;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --animate-pulse-gold: pulse-gold 2s infinite ease-in-out;
+
+  @keyframes pulse-gold {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+}
+
+:root {
+  --background: #0A1628;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Utilities for Playfair display & Inter combo */
+.font-serif-brand {
+  font-family: var(--font-serif);
+}
+
+.font-sans-brand {
+  font-family: var(--font-sans);
+}
+
+/* Printing styles for GST Checklist */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
